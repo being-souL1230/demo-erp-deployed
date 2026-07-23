@@ -1,0 +1,181 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Type system — chunky collegiate display + readable grotesque body + serif accent */
+  --font-display: "Anton", "Archivo", system-ui, sans-serif;
+  --font-grotesk: "Archivo", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Brand palette pulled straight from the VSCMS seal */
+  --color-ink: #0b0b0b;
+  --color-ink-soft: #1a1a1a;
+  --color-paper: #f3edd9;
+  --color-paper-2: #e9e1cb;
+  --color-paper-3: #ddd2b6;
+  --color-brand: #e40d12;
+  --color-brand-dark: #a9080c;
+  --color-brand-soft: #ff3a3f;
+
+  /* Remap neutral "slate" scale to warm ink-tinted darks so existing
+     dark panels render as solid black cards on the cream page. */
+  --color-slate-950: #0b0b0b;
+  --color-slate-900: #121212;
+  --color-slate-800: #1d1d1d;
+  --color-slate-700: #2b2b2b;
+  --color-slate-600: #3a3a3a;
+  --color-slate-500: #6d675c;
+  --color-slate-400: #9a9385;
+  --color-slate-300: #c8c1b1;
+  --color-slate-200: #e3dcca;
+  --color-slate-100: #f3edd9;
+
+  /* Remap indigo scale to the seal red so existing accent classes turn crimson */
+  --color-indigo-950: #380406;
+  --color-indigo-900: #5a070a;
+  --color-indigo-800: #7c0a0e;
+  --color-indigo-700: #9d0c11;
+  --color-indigo-600: #e40d12;
+  --color-indigo-500: #ef2a2f;
+  --color-indigo-400: #f25a5e;
+  --color-indigo-300: #f79295;
+  --color-indigo-200: #fbc6c8;
+
+  /* Institutional sharp corners — flatten the radius scale (rounded-full is a
+     separate token and stays circular for avatars & live dots) */
+  --radius-sm: 2px;
+  --radius: 3px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 5px;
+  --radius-2xl: 6px;
+  --radius-3xl: 10px;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  /* Warm paper grain + edge vignette — ambient, not an aurora blob */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgba(11, 11, 11, 0.045) 1px, transparent 1px),
+      radial-gradient(rgba(11, 11, 11, 0.03) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+    mix-blend-mode: multiply;
+    opacity: 0.7;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgba(228, 13, 18, 0.05), transparent 55%),
+      radial-gradient(120% 80% at 0% 100%, rgba(11, 11, 11, 0.06), transparent 60%);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-grotesk);
+    letter-spacing: -0.018em;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  /* Slim institutional scrollbars */
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb {
+    background: #1d1d1d;
+    border: 2px solid var(--color-paper);
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); letter-spacing: 0.005em; }
+  .font-grotesk { font-family: var(--font-grotesk); }
+  .font-serif-i { font-family: var(--font-serif); font-style: italic; }
+  .font-mono-x { font-family: var(--font-mono); }
+
+  .text-balance { text-wrap: balance; }
+
+  /* Hard offset "letterpress" shadows */
+  .hard-ink { box-shadow: 5px 5px 0 0 var(--color-ink); }
+  .hard-red { box-shadow: 5px 5px 0 0 var(--color-brand); }
+  .hard-paper { box-shadow: 5px 5px 0 0 var(--color-paper); }
+  .hard-red-sm { box-shadow: 3px 3px 0 0 var(--color-brand); }
+  .hard-ink-sm { box-shadow: 3px 3px 0 0 var(--color-ink); }
+
+  /* Hairline rule that looks ruled by hand */
+  .rule-ink { border-color: var(--color-ink); }
+
+  /* Animated marquee ticker */
+  .marquee {
+    display: inline-flex;
+    white-space: nowrap;
+    will-change: transform;
+    animation: vscms-marquee 38s linear infinite;
+  }
+  .marquee-fast {
+    animation-duration: 22s;
+  }
+  .marquee:hover { animation-play-state: paused; }
+
+  @keyframes vscms-marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+
+  /* Subtle living pulse for live dots */
+  @keyframes vscms-blink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.82); }
+  }
+  .live-dot { animation: vscms-blink 1.4s ease-in-out infinite; }
+
+  /* Hover lift used on tiles & rows */
+  .lift { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+  .lift:hover { transform: translate(-2px, -2px); }
+
+  /* Vertical edge label */
+  .vertical-rl {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Stamp rotation micro-interaction */
+  .stamp { transition: transform 180ms ease, background-color 180ms ease, color 180ms ease; }
+  .stamp:hover { transform: rotate(0deg) scale(1.03); }
+
+  /* Diagonal hazard stripe accent */
+  .hazard {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--color-brand) 0 10px,
+      var(--color-ink) 10px 20px
+    );
+  }
+}
